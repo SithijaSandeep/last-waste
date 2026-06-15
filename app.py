@@ -48,7 +48,7 @@ if uploaded_file is not None:
     # කෙලින්ම float32 වලට cast විතරක් කරලා මොඩල් එකට දෙනවා 👇
     img_array = tf.cast(img_array, tf.float32)
     
-    # ============================================================
+   # ============================================================
     # 5. Model Prediction
     # ============================================================
     predictions = model.predict(img_array)
@@ -57,4 +57,12 @@ if uploaded_file is not None:
     # Real Prediction Logic
     predicted_index = np.argmax(raw_probabilities) 
     predicted_class = class_names[predicted_index]
-    confidence = 100 * raw_probabilities[predicted_index]
+    confidence = 100 * raw_probabilities[predicted_index] 
+    
+    # ============================================================
+    # 🚨 6. Show Results (මෙන්න මේ කෑල්ල ඔයාගේ code එකේ ලියන්න අමතක වෙලා තිබ්බා!) 👇
+    # ============================================================
+    st.write("---") # පුංචි ඉරක් ඇඳීම
+    st.subheader(f"Final Prediction: **{predicted_class}**")
+    st.progress(int(confidence))
+    st.write(f"Confidence: **{confidence:.2f}%**")
